@@ -8,22 +8,22 @@
   <div class="container-xl">
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb mb-2">
-        <li class="breadcrumb-item"><a href="{{ url_for('home') }}">Dashboard</a></li>
-        <li class="breadcrumb-item"><a href="{{ url_for('predict') }}">Prediction</a></li>
-        <li class="breadcrumb-item active">Results</li>
+        <li class="breadcrumb-item"><a href="{{ url_for('home') }}" data-i18n="nav_dashboard">Dashboard</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('predict') }}" data-i18n="predict_breadcrumb">Prediction</a></li>
+        <li class="breadcrumb-item active" data-i18n="result_breadcrumb">Results</li>
       </ol>
     </nav>
     <h1 class="page-title mb-1">
-      <i class="bi bi-clipboard2-data me-2"></i>Prediction Results
+      <i class="bi bi-clipboard2-data me-2"></i><span data-i18n="result_page_title">Prediction Results</span>
     </h1>
-    <p class="page-subtitle">AI analysis complete &mdash; see health status and recommendations below</p>
+    <p class="page-subtitle" data-i18n="result_subtitle">AI analysis complete &mdash; see health status and recommendations below</p>
   </div>
 </div>
 
 <section class="py-5">
   <div class="container-xl">
 
-    <!-- â•â•â• STATUS BANNER â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ═══ STATUS BANNER ════════════════════════════════════════════ -->
     <div class="result-banner {% if result.prediction == 1 %}result-banner-sick{% else %}result-banner-healthy{% endif %} mb-5 animate-fadein-up">
       <div class="row align-items-center g-4">
         <div class="col-md-2 text-center">
@@ -36,10 +36,10 @@
           </div>
         </div>
         <div class="col-md-6">
-          <div class="result-status-label">Health Status</div>
+          <div class="result-status-label" data-i18n="lbl_health_status">Health Status</div>
           <div class="result-status-value">{{ result.prediction_label }}</div>
           <div class="result-status-sub">
-            Powered by <strong>{{ result.model_name }}</strong> classifier
+            <span data-i18n="lbl_powered_by">Powered by</span> <strong>{{ result.model_name }}</strong> <span data-i18n="lbl_classifier">classifier</span>
           </div>
         </div>
         <div class="col-md-4">
@@ -47,7 +47,7 @@
             <div class="col-6">
               <div class="result-mini-stat">
                 <div class="result-mini-val">{{ result.confidence }}%</div>
-                <div class="result-mini-label">Confidence</div>
+                <div class="result-mini-label" data-i18n="lbl_confidence_pct">Confidence</div>
               </div>
             </div>
             <div class="col-6">
@@ -55,7 +55,7 @@
                 <div class="result-mini-val risk-{{ result.risk_level|lower }}">
                   {{ result.risk_level }}
                 </div>
-                <div class="result-mini-label">Risk Level</div>
+                <div class="result-mini-label" data-i18n="lbl_risk_level">Risk Level</div>
               </div>
             </div>
           </div>
@@ -65,13 +65,13 @@
 
     <div class="row g-4">
 
-      <!-- â”€â”€â”€ Left: Confidence + Input Summary â”€â”€â”€ -->
+      <!-- ─── Left: Confidence + Input Summary ─── -->
       <div class="col-lg-4">
 
         <!-- Confidence Meter -->
         <div class="result-card mb-4">
           <h5 class="result-card-title">
-            <i class="bi bi-speedometer2 me-2"></i>Confidence Meter
+            <i class="bi bi-speedometer2 me-2"></i><span data-i18n="lbl_confidence_meter">Confidence Meter</span>
           </h5>
           <div class="confidence-meter-wrap">
             <div class="confidence-arc" id="confArc" data-confidence="{{ result.confidence }}">
@@ -94,7 +94,7 @@
           <!-- Risk Level Indicator -->
           <div class="risk-indicator mt-3">
             <div class="d-flex justify-content-between mb-1">
-              <small>Risk Level</small>
+              <small data-i18n="lbl_risk_level">Risk Level</small>
               <small class="risk-{{ result.risk_level|lower }} fw-600">{{ result.risk_level }}</small>
             </div>
             <div class="risk-bar">
@@ -106,12 +106,12 @@
         <!-- Input Summary -->
         <div class="result-card">
           <h5 class="result-card-title">
-            <i class="bi bi-list-check me-2"></i>Input Parameters
+            <i class="bi bi-list-check me-2"></i><span data-i18n="lbl_input_parameters">Input Parameters</span>
           </h5>
           <div class="input-summary-list">
             <div class="input-summary-item">
-              <span><i class="bi bi-thermometer-half me-2 text-primary"></i>Temperature</span>
-              <strong>{{ result.input_data.temperature }}Â°C
+              <span><i class="bi bi-thermometer-half me-2 text-primary"></i><span data-i18n="lbl_temperature">Temperature</span></span>
+              <strong>{{ result.input_data.temperature }}°C
                 {% if result.input_data.temperature > 39.2 %}
                 <i class="bi bi-arrow-up-circle-fill text-danger ms-1 small"></i>
                 {% elif result.input_data.temperature < 37.8 %}
@@ -122,7 +122,7 @@
               </strong>
             </div>
             <div class="input-summary-item">
-              <span><i class="bi bi-droplet-fill me-2 text-info"></i>Humidity</span>
+              <span><i class="bi bi-droplet-fill me-2 text-info"></i><span data-i18n="lbl_humidity">Humidity</span></span>
               <strong>{{ result.input_data.humidity }}%
                 {% if result.input_data.humidity > 75 %}
                 <i class="bi bi-arrow-up-circle-fill text-danger ms-1 small"></i>
@@ -134,7 +134,7 @@
               </strong>
             </div>
             <div class="input-summary-item">
-              <span><i class="bi bi-cup-hot-fill me-2 text-success"></i>Milk Yield</span>
+              <span><i class="bi bi-cup-hot-fill me-2 text-success"></i><span data-i18n="lbl_milk_yield">Milk Yield</span></span>
               <strong>{{ result.input_data.milk_yield }} L/day
                 {% if result.input_data.milk_yield < 15 %}
                 <i class="bi bi-arrow-down-circle-fill text-danger ms-1 small"></i>
@@ -144,7 +144,7 @@
               </strong>
             </div>
             <div class="input-summary-item">
-              <span><i class="bi bi-bar-chart-fill me-2 text-warning"></i>Weight</span>
+              <span><i class="bi bi-bar-chart-fill me-2 text-warning"></i><span data-i18n="lbl_weight">Weight</span></span>
               <strong>{{ result.input_data.weight }} kg
                 {% if result.input_data.weight < 420 %}
                 <i class="bi bi-arrow-down-circle-fill text-warning ms-1 small"></i>
@@ -154,7 +154,7 @@
               </strong>
             </div>
             <div class="input-summary-item">
-              <span><i class="bi bi-heart-pulse-fill me-2 text-danger"></i>Heart Rate</span>
+              <span><i class="bi bi-heart-pulse-fill me-2 text-danger"></i><span data-i18n="lbl_heart_rate">Heart Rate</span></span>
               <strong>{{ result.input_data.heart_rate }} bpm
                 {% if result.input_data.heart_rate > 80 %}
                 <i class="bi bi-arrow-up-circle-fill text-danger ms-1 small"></i>
@@ -166,7 +166,7 @@
               </strong>
             </div>
             <div class="input-summary-item border-0">
-              <span><i class="bi bi-person-walking me-2" style="color:#8b5cf6"></i>Activity</span>
+              <span><i class="bi bi-person-walking me-2" style="color:#8b5cf6"></i><span data-i18n="lbl_activity">Activity</span></span>
               <strong>{{ result.input_data.activity_level }}%
                 {% if result.input_data.activity_level < 50 %}
                 <i class="bi bi-arrow-down-circle-fill text-warning ms-1 small"></i>
@@ -179,11 +179,11 @@
         </div>
       </div>
 
-      <!-- â”€â”€â”€ Right: Recommendations â”€â”€â”€ -->
+      <!-- ─── Right: Recommendations ─── -->
       <div class="col-lg-8">
         <div class="result-card">
           <h5 class="result-card-title">
-            <i class="bi bi-lightbulb-fill me-2"></i>Smart Recommendations
+            <i class="bi bi-lightbulb-fill me-2"></i><span data-i18n="lbl_smart_recs">Smart Recommendations</span>
             <span class="badge bg-secondary ms-2">{{ result.recommendations|length }}</span>
           </h5>
 
@@ -199,13 +199,13 @@
               </div>
               <div class="rec-severity-badge">
                 {% if rec.severity == 'danger' %}
-                <span class="badge bg-danger"><i class="bi bi-exclamation-circle me-1"></i>Critical</span>
+                <span class="badge bg-danger"><i class="bi bi-exclamation-circle me-1"></i><span data-i18n="sev_critical">Critical</span></span>
                 {% elif rec.severity == 'warning' %}
-                <span class="badge bg-warning text-dark"><i class="bi bi-exclamation-triangle me-1"></i>Warning</span>
+                <span class="badge bg-warning text-dark"><i class="bi bi-exclamation-triangle me-1"></i><span data-i18n="sev_warning">Warning</span></span>
                 {% elif rec.severity == 'success' %}
-                <span class="badge bg-success"><i class="bi bi-check2 me-1"></i>Normal</span>
+                <span class="badge bg-success"><i class="bi bi-check2 me-1"></i><span data-i18n="sev_normal">Normal</span></span>
                 {% else %}
-                <span class="badge bg-info text-dark"><i class="bi bi-info me-1"></i>Info</span>
+                <span class="badge bg-info text-dark"><i class="bi bi-info me-1"></i><span data-i18n="sev_info">Info</span></span>
                 {% endif %}
               </div>
             </div>
@@ -216,31 +216,31 @@
         <!-- Action Buttons -->
         <div class="d-flex flex-wrap gap-3 mt-4">
           <a href="{{ url_for('predict') }}" class="btn btn-predict-main">
-            <i class="bi bi-arrow-left-circle me-2"></i>New Prediction
+            <i class="bi bi-arrow-left-circle me-2"></i><span data-i18n="btn_new_prediction">New Prediction</span>
           </a>
           <a href="{{ url_for('home') }}" class="btn btn-outline-secondary">
-            <i class="bi bi-house-door me-2"></i>Back to Dashboard
+            <i class="bi bi-house-door me-2"></i><span data-i18n="btn_back_dashboard">Back to Dashboard</span>
           </a>
           <button class="btn btn-outline-secondary ms-auto" id="printBtn">
-            <i class="bi bi-printer me-2"></i>Print Report
+            <i class="bi bi-printer me-2"></i><span data-i18n="btn_print_report">Print Report</span>
           </button>
         </div>
 
-        <!-- â”€â”€ Save to Animal Profile â”€â”€ -->
+        <!-- ── Save to Animal Profile ── -->
         <div class="save-profile-box mt-4" id="saveProfileBox">
           <div class="save-profile-title">
-            <i class="bi bi-journal-plus me-2 text-accent"></i>Save Result to Animal Profile
+            <i class="bi bi-journal-plus me-2 text-accent"></i><span data-i18n="lbl_save_to_profile">Save Result to Animal Profile</span>
           </div>
-          <div class="save-profile-sub">Link this prediction to an existing animal record for tracking history.</div>
+          <div class="save-profile-sub" data-i18n="lbl_save_sub">Link this prediction to an existing animal record for tracking history.</div>
           <div class="d-flex gap-2 mt-3 flex-wrap align-items-center">
             <select id="animalSelect" class="form-select custom-input" style="max-width:280px">
-              <option value="">Select animal&hellip;</option>
+              <option value="" data-i18n="lbl_select_animal">Select animal&hellip;</option>
             </select>
             <button class="btn btn-success" id="btnSaveProfile" onclick="saveToProfile()" disabled>
-              <i class="bi bi-check2-circle me-2"></i>Save
+              <i class="bi bi-check2-circle me-2"></i><span data-i18n="btn_save">Save</span>
             </button>
             <span id="saveMsg" class="text-success small d-none">
-              <i class="bi bi-check-circle-fill me-1"></i>Saved! <a id="profileLink" href="#" class="text-accent">View Profile â†’</a>
+              <i class="bi bi-check-circle-fill me-1"></i><span data-i18n="lbl_saved">Saved!</span> <a id="profileLink" href="#" class="text-accent" data-i18n="lbl_view_profile">View Profile &rarr;</a>
             </span>
           </div>
         </div>
@@ -318,4 +318,3 @@ async function saveToProfile() {
 }
 </script>
 {% endblock %}
-

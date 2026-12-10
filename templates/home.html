@@ -37,7 +37,7 @@
 .mc-green {background:linear-gradient(135deg,#15803d,#16a34a)}
 .mc-purple{background:linear-gradient(135deg,#6d28d9,#7c3aed)}
 .mc-orange{background:linear-gradient(135deg,#c2410c,#ea580c)}
-.module-card h5\{font-size:.95rem;font-weight:700;color:#1e293b;margin-bottom:8px}
+.module-card h5{font-size:.95rem;font-weight:700;color:#1e293b;margin-bottom:8px}
 .module-card p{font-size:.8rem;color:#64748b;line-height:1.6;margin-bottom:16px}
 .module-pill{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:50px;margin-bottom:4px}
 
@@ -76,15 +76,19 @@
   <div class="container-xl">
     <div class="row align-items-center g-4">
       <div class="col-lg-7">
-        <div class="hero-badge"><i class="bi bi-stars me-2"></i>AI-Powered Dairy Farm Intelligence</div>
-        <h1 class="hero-title">Smart Dairy<br><span class="text-gradient">Livestock Monitoring</span><br>Decision Support System</h1>
-        <p class="hero-desc">Real-time AI surveillance, predictive health analytics, animal profile management, and vaccination scheduling — all in one system.</p>
+        <div class="hero-badge"><i class="bi bi-stars me-2"></i><span data-i18n="hero_badge">AI-Powered Dairy Farm Intelligence</span></div>
+        <h1 class="hero-title">
+          <span data-i18n="hero_title_line1">Smart Dairy</span><br>
+          <span class="text-gradient" data-i18n="hero_title_line2">Livestock Monitoring</span><br>
+          <span data-i18n="hero_title_line3">Decision Support System</span>
+        </h1>
+        <p class="hero-desc" data-i18n="hero_desc">Real-time AI surveillance, predictive health analytics, animal profile management, and vaccination scheduling — all in one system.</p>
         <div class="d-flex flex-wrap gap-3 mt-4">
           <a href="{{ url_for('predict') }}" class="btn btn-hero-primary">
-            <i class="bi bi-lightning-fill me-2"></i>Run Health Prediction
+            <i class="bi bi-lightning-fill me-2"></i><span data-i18n="btn_run_prediction">Run Health Prediction</span>
           </a>
           <a href="{{ url_for('animals_list') }}" class="btn btn-hero-outline">
-            <i class="bi bi-journal-medical me-2"></i>View Animal Profiles
+            <i class="bi bi-journal-medical me-2"></i><span data-i18n="btn_view_animals">View Animal Profiles</span>
           </a>
         </div>
       </div>
@@ -94,32 +98,32 @@
           <div class="kpi-card kpi-green">
             <span class="kpi-icon"><i class="bi bi-heart-pulse-fill"></i></span>
             <div class="kpi-val">{{ db.active }}</div>
-            <div class="kpi-label">Active Animals</div>
+            <div class="kpi-label" data-i18n="kpi_active_animals">Active Animals</div>
           </div>
           <div class="kpi-card kpi-blue">
             <span class="kpi-icon"><i class="bi bi-journal-medical"></i></span>
             <div class="kpi-val">{{ db.total }}</div>
-            <div class="kpi-label">Total Registered</div>
+            <div class="kpi-label" data-i18n="kpi_total_registered">Total Registered</div>
           </div>
           <div class="kpi-card kpi-yellow">
             <span class="kpi-icon"><i class="bi bi-syringe"></i></span>
             <div class="kpi-val">{{ db.pending_vax }}</div>
-            <div class="kpi-label">Upcoming Vaccines</div>
+            <div class="kpi-label" data-i18n="kpi_upcoming_vax">Upcoming Vaccines</div>
           </div>
           <div class="kpi-card kpi-red">
             <span class="kpi-icon"><i class="bi bi-exclamation-triangle-fill"></i></span>
             <div class="kpi-val">{{ db.overdue_vax }}</div>
-            <div class="kpi-label">Overdue Vaccines</div>
+            <div class="kpi-label" data-i18n="kpi_overdue_vax">Overdue Vaccines</div>
           </div>
           <div class="kpi-card kpi-cyan">
             <span class="kpi-icon"><i class="bi bi-bullseye"></i></span>
             <div class="kpi-val">{{ stats.accuracy }}%</div>
-            <div class="kpi-label">Model Accuracy</div>
+            <div class="kpi-label" data-i18n="kpi_model_accuracy">Model Accuracy</div>
           </div>
           <div class="kpi-card kpi-purple">
             <span class="kpi-icon"><i class="bi bi-cpu-fill"></i></span>
             <div class="kpi-val">{{ stats.model_name.split()[0] }}</div>
-            <div class="kpi-label">Best ML Model</div>
+            <div class="kpi-label" data-i18n="kpi_best_model">Best ML Model</div>
           </div>
         </div>
       </div>
@@ -137,31 +141,31 @@
       <div class="col-lg-8">
 
         <!-- System Modules -->
-        <div class="dash-section-label"><i class="bi bi-grid-3x3-gap me-2"></i>System Modules</div>
+        <div class="dash-section-label"><i class="bi bi-grid-3x3-gap me-2"></i><span data-i18n="section_modules">System Modules</span></div>
         <div class="row g-3 mb-4">
           <div class="col-sm-6">
             <div class="module-card">
               <div class="module-card-icon mc-blue"><i class="bi bi-cpu-fill text-white"></i></div>
-              <h5>Health Prediction</h5>
-              <p>ML-based prediction using Random Forest, Decision Tree & Logistic Regression on 6 physiological parameters.</p>
+              <h5 data-i18n="mod_health_title">Health Prediction</h5>
+              <p data-i18n="mod_health_desc">ML-based prediction using Random Forest, Decision Tree &amp; Logistic Regression on 6 physiological parameters.</p>
               <div class="mb-3">
                 <span class="module-pill" style="background:rgba(96,165,250,.1);color:#60a5fa;border:1px solid rgba(96,165,250,.2)">
-                  <i class="bi bi-check2-circle"></i> {{ stats.accuracy }}% Accuracy
+                  <i class="bi bi-check2-circle"></i> {{ stats.accuracy }}% <span data-i18n="ml_accuracy">Accuracy</span>
                 </span>
                 <span class="module-pill ms-1" style="background:rgba(34,197,94,.1);color:#4ade80;border:1px solid rgba(34,197,94,.2)">
                   <i class="bi bi-lightning"></i> Real-time
                 </span>
               </div>
               <a href="{{ url_for('predict') }}" class="btn btn-sm btn-outline-info fw-600 w-100">
-                <i class="bi bi-play-circle me-1"></i>Run Prediction
+                <i class="bi bi-play-circle me-1"></i><span data-i18n="btn_run_prediction_sm">Run Prediction</span>
               </a>
             </div>
           </div>
           <div class="col-sm-6">
             <div class="module-card">
               <div class="module-card-icon mc-green"><i class="bi bi-camera-video-fill text-white"></i></div>
-              <h5>Live Behaviour Tracking</h5>
-              <p>YOLOv8 + DeepSORT real-time surveillance — detects Resting, Feeding, Stress, Aggressive and more.</p>
+              <h5 data-i18n="mod_tracking_title">Live Behaviour Tracking</h5>
+              <p data-i18n="mod_tracking_desc">YOLOv8 + DeepSORT real-time surveillance — detects Resting, Feeding, Stress, Aggressive and more.</p>
               <div class="mb-3">
                 <span class="module-pill" style="background:rgba(34,197,94,.1);color:#4ade80;border:1px solid rgba(34,197,94,.2)">
                   <i class="bi bi-camera"></i> YOLOv8
@@ -171,15 +175,15 @@
                 </span>
               </div>
               <a href="{{ url_for('tracking') }}" class="btn btn-sm btn-outline-success fw-600 w-100">
-                <i class="bi bi-camera-video me-1"></i>Open Tracker
+                <i class="bi bi-camera-video me-1"></i><span data-i18n="btn_open_tracker">Open Tracker</span>
               </a>
             </div>
           </div>
           <div class="col-sm-6">
             <div class="module-card">
               <div class="module-card-icon mc-purple"><i class="bi bi-journal-medical text-white"></i></div>
-              <h5>Animal Profile Manager</h5>
-              <p>CRUD profiles with unique IDs (SDMS-YYYY-NNNN), health history, weight trends, and behaviour logs.</p>
+              <h5 data-i18n="mod_animals_title">Animal Profile Manager</h5>
+              <p data-i18n="mod_animals_desc">CRUD profiles with unique IDs (SDMS-YYYY-NNNN), health history, weight trends, and behaviour logs.</p>
               <div class="mb-3">
                 <span class="module-pill" style="background:rgba(167,139,250,.1);color:#a78bfa;border:1px solid rgba(167,139,250,.2)">
                   <i class="bi bi-database"></i> SQLite
@@ -189,15 +193,15 @@
                 </span>
               </div>
               <a href="{{ url_for('animals_list') }}" class="btn btn-sm btn-outline-primary fw-600 w-100">
-                <i class="bi bi-list-ul me-1"></i>View Profiles
+                <i class="bi bi-list-ul me-1"></i><span data-i18n="btn_view_profiles">View Profiles</span>
               </a>
             </div>
           </div>
           <div class="col-sm-6">
             <div class="module-card">
               <div class="module-card-icon mc-orange"><i class="bi bi-calendar2-heart text-white"></i></div>
-              <h5>Vaccination Scheduler</h5>
-              <p>Schedule vaccinations & log treatments with a full FullCalendar view, overdue alerts, and Mark Done workflow.</p>
+              <h5 data-i18n="mod_scheduler_title">Vaccination Scheduler</h5>
+              <p data-i18n="mod_scheduler_desc">Schedule vaccinations &amp; log treatments with a full FullCalendar view, overdue alerts, and Mark Done workflow.</p>
               <div class="mb-3">
                 <span class="module-pill" style="background:rgba(251,191,36,.1);color:#fbbf24;border:1px solid rgba(251,191,36,.2)">
                   <i class="bi bi-syringe"></i> {{ db.pending_vax }} Pending
@@ -209,33 +213,33 @@
                 {% endif %}
               </div>
               <a href="{{ url_for('scheduler') }}" class="btn btn-sm btn-outline-warning fw-600 w-100">
-                <i class="bi bi-calendar3 me-1"></i>Open Scheduler
+                <i class="bi bi-calendar3 me-1"></i><span data-i18n="btn_open_scheduler">Open Scheduler</span>
               </a>
             </div>
           </div>
         </div>
 
         <!-- ML Performance -->
-        <div class="dash-section-label"><i class="bi bi-bar-chart me-2"></i>ML Model Performance</div>
+        <div class="dash-section-label"><i class="bi bi-bar-chart me-2"></i><span data-i18n="section_ml_performance">ML Model Performance</span></div>
         <div class="trk-card mb-4">
           <div class="row g-3 align-items-center">
             <div class="col-md-5">
               <div class="d-flex align-items-center gap-3 mb-3">
                 <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#16a34a,#15803d);display:flex;align-items:center;justify-content:center;font-size:1.4rem">🏆</div>
                 <div>
-                  <div class="text-muted small">Best Algorithm</div>
+                  <div class="text-muted small" data-i18n="ml_best_algorithm">Best Algorithm</div>
                   <div class="fw-700 text-dark" style="font-size:1rem">{{ stats.model_name }}</div>
                 </div>
               </div>
               <div class="ml-bar-wrap">
-                {% for label, val, col in [
-                  ('Accuracy',  stats.accuracy,  '#16a34a'),
-                  ('Precision', stats.precision, '#4ade80'),
-                  ('Recall',    stats.recall,    '#fb923c'),
-                  ('F1 Score',  stats.f1,        '#a78bfa'),
+                {% for label_key, val, col in [
+                  ('ml_accuracy',  stats.accuracy,  '#16a34a'),
+                  ('ml_precision', stats.precision, '#4ade80'),
+                  ('ml_recall',    stats.recall,    '#fb923c'),
+                  ('ml_f1',        stats.f1,        '#a78bfa'),
                 ] %}
                 <div class="ml-bar-row">
-                  <span class="ml-bar-label">{{ label }}</span>
+                  <span class="ml-bar-label" data-i18n="{{ label_key }}">{{ label_key }}</span>
                   <div class="ml-bar-track">
                     <div class="ml-bar-fill" style="width:0%;background:{{ col }}" data-width="{{ val }}"></div>
                   </div>
@@ -247,7 +251,12 @@
             <div class="col-md-7">
               <div class="table-responsive">
                 <table class="table trk-table mb-0" style="font-size:.78rem">
-                  <thead><tr><th style="color:#64748b">Algorithm</th><th style="color:#64748b">Accuracy</th><th style="color:#64748b">F1</th><th></th></tr></thead>
+                  <thead><tr>
+                    <th style="color:#64748b" data-i18n="ml_algorithm_col">Algorithm</th>
+                    <th style="color:#64748b" data-i18n="ml_accuracy">Accuracy</th>
+                    <th style="color:#64748b" data-i18n="ml_f1">F1</th>
+                    <th></th>
+                  </tr></thead>
                   <tbody>
                   {% for name, m in stats.all_results.items() %}
                   <tr>
@@ -256,7 +265,7 @@
                     <td style="color:#475569">{{ m.f1 }}%</td>
                     <td>
                       {% if name == stats.model_name %}
-                      <span class="badge bg-success">&check; Best</span>
+                      <span class="badge bg-success" data-i18n="ml_best_badge">✓ Best</span>
                       {% endif %}
                     </td>
                   </tr>
@@ -296,7 +305,7 @@
       <div class="col-lg-4">
 
         <!-- Recent Health Checks -->
-        <div class="dash-section-label"><i class="bi bi-clock-history me-2"></i>Recent Health Checks</div>
+        <div class="dash-section-label"><i class="bi bi-clock-history me-2"></i><span data-i18n="section_recent_checks">Recent Health Checks</span></div>
         <div class="trk-card mb-4">
           {% if recent_health %}
           {% for r in recent_health %}
@@ -305,32 +314,32 @@
             <div class="activity-text">
               <strong>{{ r.animal_name }}</strong>
               <span class="ms-1" style="color:{{ '#4ade80' if r.prediction=='Healthy' else '#f87171' }}">{{ r.prediction }}</span>
-              <br><span style="font-size:.72rem">{{ r.confidence }}% confidence</span>
+              <br><span style="font-size:.72rem">{{ r.confidence }}% <span data-i18n="lbl_confidence">confidence</span></span>
             </div>
             <span class="activity-time">{{ r.recorded_at[5:10] }}</span>
           </div>
           {% endfor %}
           <a href="{{ url_for('predict') }}" class="btn btn-sm btn-outline-info w-100 mt-3 fw-600">
-            <i class="bi bi-plus-circle me-1"></i>New Health Check
+            <i class="bi bi-plus-circle me-1"></i><span data-i18n="lbl_new_health_check">New Health Check</span>
           </a>
           {% else %}
           <div class="text-center text-muted py-4">
             <i class="bi bi-clipboard2-pulse d-block mb-2" style="font-size:2rem;opacity:.3"></i>
-            <span style="font-size:.83rem">No health checks yet.</span><br>
-            <a href="{{ url_for('predict') }}" class="text-accent" style="font-size:.82rem">Run first prediction →</a>
+            <span style="font-size:.83rem" data-i18n="lbl_no_health_checks">No health checks yet.</span><br>
+            <a href="{{ url_for('predict') }}" class="text-accent" style="font-size:.82rem" data-i18n="lbl_run_first_pred">Run first prediction →</a>
           </div>
           {% endif %}
         </div>
 
         <!-- Upcoming Vaccinations -->
-        <div class="dash-section-label"><i class="bi bi-syringe me-2"></i>Upcoming Vaccinations</div>
+        <div class="dash-section-label"><i class="bi bi-syringe me-2"></i><span data-i18n="section_upcoming_vax">Upcoming Vaccinations</span></div>
         <div class="trk-card mb-4">
           {% if upcoming_vax %}
           {% for v in upcoming_vax %}
           <div class="vax-item">
             <span class="vax-date {{ 'vax-overdue' if v.status=='Overdue' else '' }}">
               {{ v.scheduled_date[5:] }}
-              {% if v.status == 'Overdue' %}<br><span style="font-size:.65rem">OVERDUE</span>{% endif %}
+              {% if v.status == 'Overdue' %}<br><span style="font-size:.65rem" data-i18n="lbl_overdue">OVERDUE</span>{% endif %}
             </span>
             <div class="flex-grow-1 min-w-0">
               <div class="text-dark fw-600" style="font-size:.82rem">{{ v.vaccine_name }}</div>
@@ -339,31 +348,31 @@
           </div>
           {% endfor %}
           <a href="{{ url_for('scheduler') }}" class="btn btn-sm btn-outline-success w-100 mt-3 fw-600">
-            <i class="bi bi-calendar3 me-1"></i>View Full Schedule
+            <i class="bi bi-calendar3 me-1"></i><span data-i18n="lbl_view_full_schedule">View Full Schedule</span>
           </a>
           {% else %}
           <div class="text-center text-muted py-4">
             <i class="bi bi-calendar-check d-block mb-2" style="font-size:2rem;opacity:.3"></i>
-            <span style="font-size:.83rem">No upcoming vaccinations.</span><br>
-            <a href="{{ url_for('scheduler') }}" class="text-accent" style="font-size:.82rem">Schedule now →</a>
+            <span style="font-size:.83rem" data-i18n="lbl_no_upcoming_vax">No upcoming vaccinations.</span><br>
+            <a href="{{ url_for('scheduler') }}" class="text-accent" style="font-size:.82rem" data-i18n="lbl_schedule_now">Schedule now →</a>
           </div>
           {% endif %}
         </div>
 
         <!-- Quick Actions -->
-        <div class="dash-section-label"><i class="bi bi-lightning me-2"></i>Quick Actions</div>
+        <div class="dash-section-label"><i class="bi bi-lightning me-2"></i><span data-i18n="section_quick_actions">Quick Actions</span></div>
         <div class="d-grid gap-2">
           <a href="{{ url_for('animal_new') }}" class="btn btn-outline-info text-start fw-600" style="font-size:.85rem">
-            <i class="bi bi-plus-circle me-2"></i>Register New Animal
+            <i class="bi bi-plus-circle me-2"></i><span data-i18n="qa_register_animal">Register New Animal</span>
           </a>
           <a href="{{ url_for('scheduler') }}" class="btn btn-outline-success text-start fw-600" style="font-size:.85rem">
-            <i class="bi bi-syringe me-2"></i>Schedule Vaccination
+            <i class="bi bi-syringe me-2"></i><span data-i18n="qa_schedule_vax">Schedule Vaccination</span>
           </a>
           <a href="{{ url_for('tracking') }}" class="btn btn-outline-warning text-start fw-600" style="font-size:.85rem">
-            <i class="bi bi-camera-video me-2"></i>Start Live Tracking
+            <i class="bi bi-camera-video me-2"></i><span data-i18n="qa_start_tracking">Start Live Tracking</span>
           </a>
           <a href="{{ url_for('predict') }}" class="btn btn-outline-primary text-start fw-600" style="font-size:.85rem">
-            <i class="bi bi-lightning-fill me-2"></i>Run Health Prediction
+            <i class="bi bi-lightning-fill me-2"></i><span data-i18n="qa_run_health_pred">Run Health Prediction</span>
           </a>
         </div>
 
@@ -373,17 +382,17 @@
     <!-- ── CTA Banner ── -->
     <div class="cta-banner mt-5">
       <div class="cta-icon mb-3" style="font-size:2.5rem">🐄</div>
-      <h3>Complete Dairy Farm Intelligence Platform</h3>
-      <p>Health prediction · Live AI tracking · Animal profiles · Vaccination scheduling</p>
+      <h3 data-i18n="cta_title">Complete Dairy Farm Intelligence Platform</h3>
+      <p data-i18n="cta_desc">Health prediction · Live AI tracking · Animal profiles · Vaccination scheduling</p>
       <div class="d-flex flex-wrap justify-content-center gap-3">
         <a href="{{ url_for('predict') }}" class="btn btn-hero-primary">
-          <i class="bi bi-lightning-fill me-2"></i>Start Health Prediction
+          <i class="bi bi-lightning-fill me-2"></i><span data-i18n="btn_start_health_pred">Start Health Prediction</span>
         </a>
         <a href="{{ url_for('animals_list') }}" class="btn btn-hero-outline">
-          <i class="bi bi-journal-medical me-2"></i>Manage Animals
+          <i class="bi bi-journal-medical me-2"></i><span data-i18n="btn_manage_animals">Manage Animals</span>
         </a>
         <a href="{{ url_for('scheduler') }}" class="btn btn-hero-outline">
-          <i class="bi bi-calendar2-heart me-2"></i>Open Scheduler
+          <i class="bi bi-calendar2-heart me-2"></i><span data-i18n="btn_open_scheduler2">Open Scheduler</span>
         </a>
       </div>
     </div>

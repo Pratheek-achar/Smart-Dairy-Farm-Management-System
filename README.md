@@ -3,13 +3,13 @@
 <div align="center">
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-2.x-000000?style=for-the-badge&logo=flask&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-2.3+-000000?style=for-the-badge&logo=flask&logoColor=white)
 ![YOLOv8](https://img.shields.io/badge/YOLOv8-Ultralytics-FF6B6B?style=for-the-badge)
 ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-ML-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
 
-**An AI-powered full-stack web application for intelligent dairy farm management.**
+**An AI-powered, multilingual full-stack web application for intelligent dairy farm management.**
 
 </div>
 
@@ -17,18 +17,18 @@
 
 ## 📌 Overview
 
-Smart Dairy is a complete livestock decision support system built for dairy farm management. It combines **Machine Learning**, **Computer Vision**, and a **full-stack web interface** to provide real-time health monitoring, behaviour surveillance, animal profile management, and vaccination scheduling — all accessible from a browser.
+Smart Dairy is a complete livestock decision support system built for dairy farm management. It combines **Machine Learning**, **Computer Vision**, a **full-stack web interface**, and **Multilingual Support** to provide real-time health monitoring, behaviour surveillance, animal profile management, and vaccination scheduling — all accessible from a browser.
 
 ---
 
 ## 🚀 Features & Modules
 
 ### 🧠 Module 1 — Livestock Health Prediction
-- Predict **Healthy** or **Sick/At Risk** using ML classification
-- Input: Body Temperature, Humidity, Milk Yield, Weight, Heart Rate, Activity Level
+- Predict **Healthy** or **Sick / At Risk** using ML classification
+- Input: Body Temperature, Relative Humidity, Milk Yield, Body Weight, Heart Rate, Activity Level
 - Compares **Decision Tree**, **Random Forest**, and **Logistic Regression**
-- Displays Accuracy, Precision, Recall, F1-Score, Confusion Matrix, Feature Importance
-- Personalised veterinary recommendations based on prediction results
+- Displays Accuracy, Precision, Recall, F1-Score, Confusion Matrix, and Feature Importance
+- Personalised veterinary recommendations based on prediction results & physiological thresholds
 - Save prediction results directly to any animal's profile
 
 ### 📹 Module 2 — Animal Behaviour Tracking (Live Camera)
@@ -37,9 +37,8 @@ Smart Dairy is a complete livestock decision support system built for dairy farm
 - Behaviour classification: **Resting · Feeding · Walking · Stress · Aggressive · Isolated**
 - Live MJPEG video stream with bounding boxes and behaviour labels
 - Real-time **Chart.js** behaviour distribution & velocity charts
-- Smart alert engine with **WARNING / CRITICAL** levels and suppression logic
-- Manual **Start / Stop toggle** — tracking only runs when explicitly started
-- Assign any tracked animal directly to an animal profile
+- Smart alert engine with **WARNING / CRITICAL** levels via Server-Sent Events (SSE)
+- Assign tracked animals directly to an animal profile
 
 ### 🐄 Module 3 — Animal Profile Management
 - Register animals with auto-generated unique IDs (`SDMS-YYYY-NNNN`)
@@ -61,6 +60,17 @@ Smart Dairy is a complete livestock decision support system built for dairy farm
 - Full CRUD for both vaccinations and treatments
 - Events visible on both the scheduler calendar and individual animal profiles
 
+### 🌐 Module 5 — Multilingual Support (i18n)
+- Built-in client-side translation engine (`static/js/i18n.js`) with **zero page reload**
+- Supports **4 languages**:
+  - 🇬🇧 **English** (`en`)
+  - 🇮🇳 **Hindi / हिन्दी** (`hi`)
+  - 🇮🇳 **Kannada / ಕನ್ನಡ** (`kn`)
+  - 🇮🇳 **Telugu / తెలుగు** (`te`)
+- Accessible from a green language dropdown in the top navigation bar across pages
+- Persists user language preference automatically via `localStorage`
+- Covers navigation, footer, Home Dashboard, Health Prediction form, and Prediction Results
+
 ### 📊 Live Home Dashboard
 - **Live KPI cards** — active animals, total registered, upcoming & overdue vaccines, ML accuracy
 - **4 Module cards** with real counts and direct action buttons
@@ -76,13 +86,13 @@ Smart Dairy is a complete livestock decision support system built for dairy farm
 
 | Layer | Technology |
 |---|---|
-| Backend | Python 3.10+, Flask 2.x |
-| Machine Learning | Scikit-learn (Random Forest, Decision Tree, Logistic Regression) |
-| Computer Vision | OpenCV, YOLOv8 (Ultralytics), DeepSORT |
+| Backend | Python 3.10+, Flask 2.3+, Gunicorn |
+| Machine Learning | Scikit-learn (Random Forest, Decision Tree, Logistic Regression), Pandas, NumPy, Joblib |
+| Computer Vision | OpenCV (`opencv-python-headless`), YOLOv8 (Ultralytics), DeepSORT |
 | Database | SQLite (built-in `sqlite3`) |
-| Frontend | HTML5, CSS3, Bootstrap 5, Vanilla JS |
-| Charts | Chart.js, FullCalendar 6 |
-| Fonts & Icons | Google Fonts (Inter), Bootstrap Icons |
+| Frontend | HTML5, CSS3, Bootstrap 5, Vanilla JS, Custom JS i18n |
+| Charts & Calendar | Chart.js, FullCalendar 6, Matplotlib, Seaborn |
+| Fonts & Icons | Google Fonts (Inter, Poppins), Bootstrap Icons |
 
 ---
 
@@ -91,12 +101,16 @@ Smart Dairy is a complete livestock decision support system built for dairy farm
 ```
 Smart-Dairy-Management-System/
 │
-├── app.py                          # Flask application — all routes
+├── app.py                          # Flask application — all routes & APIs
 ├── database.py                     # SQLite CRUD layer
-├── train_model.py                  # ML model training script
-├── generate_dataset.py             # Synthetic dataset generator
+├── model_training.py               # ML model training & comparison script
+├── dataset_generator.py            # Synthetic dataset generator
+├── diagnose.py                     # Environment & model diagnostics script
 ├── model.pkl                       # Trained ML model
-├── livestock_health_dataset.csv    # Training dataset
+├── dataset.csv                     # Training dataset
+├── requirements.txt                # Python dependencies
+├── Procfile                        # Production process file (Gunicorn)
+├── render.yaml                     # Render deployment configuration
 │
 ├── behaviour_tracking/             # Module 2 — CV pipeline
 │   ├── __init__.py
@@ -107,7 +121,7 @@ Smart-Dairy-Management-System/
 │   └── video_stream.py             # MJPEG stream orchestrator
 │
 ├── templates/
-│   ├── base.html                   # Base layout & navbar
+│   ├── base.html                   # Base layout, navbar & language dropdown
 │   ├── home.html                   # Live home dashboard
 │   ├── predict.html                # Health prediction form
 │   ├── result.html                 # Prediction results + save to profile
@@ -119,8 +133,9 @@ Smart-Dairy-Management-System/
 │   └── about.html                  # About page
 │
 └── static/
-    ├── css/style.css               # All custom styles (dark theme)
-    ├── js/main.js                  # Frontend scripts
+    ├── css/style.css               # Custom styles (clean light theme)
+    ├── js/main.js                  # Frontend animations & interactions
+    ├── js/i18n.js                  # Multilingual dictionary & switcher (EN/HI/KN/TE)
     └── images/                     # Generated ML charts (confusion matrix, feature importance)
 ```
 
@@ -148,13 +163,13 @@ cd Smart-Dairy-Management-System
 
 ### 2. Install dependencies
 ```bash
-pip install flask scikit-learn pandas numpy joblib matplotlib seaborn
-pip install ultralytics opencv-python deep-sort-realtime
+pip install -r requirements.txt
 ```
 
-### 3. Train the ML model
+### 3. Train the ML model (optional — `model.pkl` is already included)
 ```bash
-python train_model.py
+python dataset_generator.py
+python model_training.py
 ```
 
 ### 4. Run the application
@@ -188,8 +203,9 @@ http://127.0.0.1:5000
 
 ## 📸 Key UI Highlights
 
-- 🌑 **Full dark theme** throughout — `#060e1c` background, `#22d3ee` accent
-- 🎨 Glassmorphism cards with hover lift animations
+- 🌿 **Clean light theme** throughout — `#f5f7fa` background, `#16a34a` emerald green accent
+- 🌐 **Multilingual UI** — instant switching between English, हिन्दी, ಕನ್ನಡ, and తెలుగు
+- 🎨 Modern card-based dashboard with hover lift animations
 - 📊 Live animated metric bars on dashboard
 - 📅 FullCalendar with colour-coded vaccination events
 - 📹 Real-time MJPEG video feed with overlaid detection boxes
